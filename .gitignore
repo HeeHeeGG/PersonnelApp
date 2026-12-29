@@ -424,3 +424,10 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# App distribution & local data
+publish/
+*.zip
+*.csv
+*.log
+admin_config.json
