@@ -1,0 +1,390 @@
+<Window x:Name="MainAppWindow" x:Class="PersonnelApp.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Personnel Processing System" Height="750" Width="1150"
+        PreviewKeyDown="Window_PreviewKeyDown"
+        WindowStartupLocation="CenterScreen">
+
+    <DockPanel LastChildFill="True" Margin="10">
+        <!-- Menu Bar docked safely to the top -->
+        <Menu DockPanel.Dock="Top" Height="24" Background="#F0F0F0" Margin="0,0,0,10">
+            <MenuItem Header="_File">
+                <MenuItem Header="_Open Database..." Click="MenuOpenCsv_Click"/>
+                <MenuItem Header="_Save As..." Click="MenuSaveAsCsv_Click"/>
+                <MenuItem Header="_Clear Stale Lock" Click="MenuClearStaleLock_Click"/>
+                <Separator/>
+                <MenuItem Header="_Exit" Click="MenuExit_Click"/>
+            </MenuItem>
+            <MenuItem Header="_Mode">
+                <MenuItem x:Name="MenuAdminMode" Header="_Admin Mode" IsCheckable="True" Click="MenuAdminMode_Click"/>
+            </MenuItem>
+        </Menu>
+
+        <!-- Admin Mode Banner -->
+        <Border x:Name="AdminModeBanner"
+                DockPanel.Dock="Top"
+                Background="#A1B1C4"
+                BorderBrush="#000000"
+                BorderThickness="1"
+                CornerRadius="4"
+                Padding="10,6"
+                Margin="0,0,0,8"
+                Visibility="Collapsed">
+            <TextBlock x:Name="TxtAdminModeBanner"
+                       Text="🛡️ ADMIN MODE ACTIVE — Checklist task add, edit, and delete controls are unlocked."
+                       FontWeight="Bold"
+                       Foreground="#9437B8"
+                       HorizontalAlignment="Center"/>
+        </Border>
+
+        <StatusBar DockPanel.Dock="Bottom" Background="#F0F0F0">
+            <StatusBarItem>
+                <TextBlock x:Name="TxtActiveDatabase" Text="Active Database: Default" FontSize="11"/>
+            </StatusBarItem>
+            <StatusBarItem HorizontalAlignment="Right">
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Name="BtnChangeAdminPwd" Content="🔑 Pwd" Width="55" Height="22" Margin="0,0,4,0" Click="BtnChangeAdminPassword_Click" IsEnabled="False" ToolTip="Change Admin Password"/>
+                    <Button x:Name="BtnViewAuditLog" Content="📋 Log" Width="55" Height="22" Click="BtnViewAuditLog_Click" IsEnabled="False" ToolTip="View Admin Audit Log"/>
+                </StackPanel>
+            </StatusBarItem>
+        </StatusBar>
+
+        <Grid x:Name="GridPersonnel" Margin="10">
+            <TabControl x:Name="MainTabs" SelectionChanged="MainTabs_SelectionChanged">
+                <!-- Tab 1: Form Dashboard (Auto-fits width to window, no horizontal scroll) -->
+                <TabItem Header="Form Dashboard">
+                    <Grid Margin="5">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="265"/>
+                            <ColumnDefinition Width="*" MinWidth="240"/>
+                            <ColumnDefinition Width="255"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- ========================================== -->
+                        <!-- COLUMN 1: Personnel Information Form       -->
+                        <!-- ========================================== -->
+                        <GroupBox Grid.Column="0" Header="Personnel Information" Margin="0,0,10,0" Padding="10">
+                            <DockPanel LastChildFill="True">
+                                <Grid DockPanel.Dock="Top" Margin="0,4,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="6"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Button x:Name="BtnPreviousRecord"
+                                        Grid.Column="0"
+                                        Content="◀ Previous"
+                                        Click="BtnPreviousRecord_Click"
+                                        Padding="8,5"/>
+
+                                <Button x:Name="BtnNextRecord"
+                                        Grid.Column="2"
+                                        Content="Next ▶"
+                                        Click="BtnNextRecord_Click"
+                                        Padding="8,5"/>
+                            </Grid>
+
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                <StackPanel>
+                                    <TextBlock Text="Record ID" FontWeight="Bold" Margin="0,0,0,2"/>
+                                    <TextBox x:Name="TxtRecordId" IsReadOnly="True" Height="26" Margin="0,0,0,10" Background="#F0F0F0"/>
+
+                                    <TextBlock Text="First Name" FontWeight="Bold" Margin="0,0,0,2"/>
+                                    <TextBox x:Name="TxtFirstName" Height="26" Margin="0,0,0,10"/>
+
+                                    <TextBlock Text="Last Name" FontWeight="Bold" Margin="0,0,0,2"/>
+                                    <TextBox x:Name="TxtLastName" Height="26" Margin="0,0,0,10"/>
+
+                                    <TextBlock Text="Personnel Type" FontWeight="Bold" Margin="0,0,0,2"/>
+                                    <ComboBox x:Name="CmbPersonnelType" Height="26" Margin="0,0,0,10" SelectionChanged="CmbPersonnelType_SelectionChanged">
+                                        <ComboBoxItem Content="Employee" IsSelected="True"/>
+                                        <ComboBoxItem Content="Sub-Contractor"/>
+                                        <ComboBoxItem Content="Consultant"/>
+                                    </ComboBox>
+
+                                    <TextBlock Text="Start Date" FontWeight="Bold" Margin="0,0,0,2"/>
+                                    <DatePicker x:Name="DpStartDate" SelectedDateChanged="DpStartDate_SelectedDateChanged" Height="26" Margin="0,0,0,10"/>
+
+                                    <TextBlock Text="End Date" FontWeight="Bold" Margin="0,0,0,2"/>
+                                    <DatePicker x:Name="DpEndDate" SelectedDateChanged="DpEndDate_SelectedDateChanged" Height="26" Margin="0,0,0,10"/>
+
+                                    <TextBlock Text="Role/Position" FontWeight="Bold" Margin="0,0,0,2"/>
+                                    <TextBox x:Name="TxtRole" Height="26" Margin="0,0,0,10"/>
+
+                                    <TextBlock Text="Employee ID" FontWeight="Bold" Margin="0,0,0,2"/>
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="TxtDodId" Grid.Column="0" Height="26" Margin="0,0,4,0"/>
+                                        <Button Grid.Column="1" Content="Copy" Width="44" Height="26" Click="BtnCopyDodId_Click"/>
+                                    </Grid>
+
+                                    <TextBlock Text="Supervisor" FontWeight="Bold" Margin="0,0,0,2"/>
+                                    <TextBox x:Name="TxtSupervisor" Height="26" Margin="0,0,0,10"/>
+
+                                    <TextBlock Text="Personnel's Email" FontWeight="Bold" Margin="0,0,0,2"/>
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="TxtEmail" Grid.Column="0" Height="26" Margin="0,0,4,0"/>
+                                        <Button Grid.Column="1" Content="Copy" Width="44" Height="26" Click="BtnCopyEmail_Click"/>
+                                    </Grid>
+
+                                    <TextBlock Text="Phone" FontWeight="Bold" Margin="0,0,0,2"/>
+                                    <TextBox x:Name="TxtPhone" Height="26" Margin="0,0,0,10"/>
+
+                                    <TextBlock Text="Processing Type" FontWeight="Bold" Margin="0,0,0,2"/>
+                                    <ComboBox x:Name="CmbProcessingType" Height="26" Margin="0,0,0,15" SelectionChanged="CmbProcessingType_SelectionChanged">
+                                        <ComboBoxItem Content="In-Processing" IsSelected="True"/>
+                                        <ComboBoxItem Content="Out-Processing"/>
+                                    </ComboBox>
+
+                                    <Button x:Name="BtnClear" Content="Create New Record" Height="30" Margin="0,0,0,10" Background="#F7FAB6" FontWeight="SemiBold" Click="BtnClear_Click"/>
+                                    <Button x:Name="BtnSaveRecord" Content="Save Record" Height="30" Margin="0,10,0,0" Background="#D4EDDA" FontWeight="Bold" Click="BtnSaveRecord_Click"/>
+                                </StackPanel>
+                            </ScrollViewer>
+                            </DockPanel>
+                        </GroupBox>
+
+                        <!-- ========================================== -->
+                        <!-- COLUMN 2: Checklist & Expiration Banner    -->
+                        <!-- ========================================== -->
+                        <GroupBox Grid.Column="1" Header="Checklist Dashboard" Margin="0,0,10,0" Padding="10">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Action Buttons Bar -->
+                                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                                    <ComboBox x:Name="CmbChecklistSelector" Width="105" Height="26" Margin="0,0,4,0" SelectionChanged="CmbChecklistSelector_SelectionChanged">
+                                        <ComboBoxItem Content="NIPR Checklist"/>
+                                        <ComboBoxItem Content="Initial Processing Checklist" IsSelected="True"/>
+                                        <ComboBoxItem Content="GIS"/>
+                                    </ComboBox>
+                                    <Button x:Name="BtnAddTask" Content="Add" Width="50" Height="26" Background="#D4EDDA" Margin="0,0,4,0" Click="BtnEditTasks_Click"/>
+                                    <Button x:Name="BtnEditTask" Content="Edit" Width="50" Height="26" Background="#FFF3CD" Margin="0,0,4,0" Click="BtnEditExistingTask_Click"/>
+                                    <Button x:Name="BtnDeleteTask" Content="Del" Width="40" Height="26" Background="#F8D7DA" Click="BtnDeleteTask_Click"/>
+                                    <Button x:Name="BtnReorderTask" Content="Order" Width="45" Height="26" Margin="4,0,0,0" Click="BtnReorderTask_Click" ToolTip="Reorder Checklist Tasks (Admin)"/>
+                                    <Button x:Name="BtnClearChecklist" Content="Clear" Width="45" Height="26" Margin="5,0,0,0" Background="#F8D7DA" Click="BtnClearChecklist_Click"/>
+                                    <Button x:Name="BtnResetChecklist" Content="Reset" Width="45" Height="26" Margin="4,0,0,0" Click="BtnResetChecklist_Click" ToolTip="Reset Active Checklist to Default (Admin)"/>
+                                </StackPanel>
+
+                                <!-- Hidden placeholders for title/status to satisfy code-behind references -->
+                                <TextBlock Grid.Row="1" x:Name="TxtChecklistTitle" Visibility="Collapsed"/>
+                                <TextBlock Grid.Row="1" x:Name="TxtStatus" Visibility="Collapsed"/>
+
+                                <!-- Progress Bar & Percentage -->
+                                <StackPanel Grid.Row="2" Margin="0,0,0,8">
+                                    <ProgressBar x:Name="PbProgress" Height="15" Margin="0,0,0,3" Value="0"/>
+                                    <TextBlock x:Name="TxtProgressPercent" Text="0% Completed" HorizontalAlignment="Center" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="TxtChecklistBreakdown"
+                                               Text="NIPR: 0/0 (0%)  •  Initial: 0/0 (0%)  •  GIS: 0/0 (0%)"
+                                               HorizontalAlignment="Center"
+                                               FontSize="11"
+                                               Foreground="#555555"
+                                               TextWrapping="Wrap"
+                                               Margin="0,2,0,0"/>
+                                </StackPanel>
+
+                                <!-- Contractor Expiration Alert Banner (Compact Stacked Banner) -->
+                                <Border Grid.Row="3" x:Name="CtrAlertBorder" Background="#FFF3CD" BorderBrush="#FFEEBA" BorderThickness="1" CornerRadius="4" Padding="8" Margin="0,0,0,8" VerticalAlignment="Top" Visibility="Collapsed">
+                                    <StackPanel>
+                                        <TextBlock x:Name="TxtCtrAlertTitle" FontWeight="Bold" Foreground="#856404" Text="⚠️ Contractor Account Expiration Notice" />
+                                        <TextBlock x:Name="TxtCtrAlertDetails" Foreground="#856404" TextWrapping="Wrap" Margin="0,2,0,0" Text="..." />
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Checklist Task Filter Bar -->
+                                <DockPanel Grid.Row="4" Margin="0,0,0,6">
+                                    <ToggleButton x:Name="BtnIncompleteTasksOnly"
+                                                  DockPanel.Dock="Right"
+                                                  Content="Incomplete Only"
+                                                  Height="24"
+                                                  Padding="8,0"
+                                                  Margin="6,0,0,0"
+                                                  Checked="ChecklistFilterChanged"
+                                                  Unchecked="ChecklistFilterChanged" />
+                                    <TextBox x:Name="TxtChecklistSearch"
+                                             Height="24"
+                                             VerticalContentAlignment="Center"
+                                             ToolTip="Filter checklist tasks..."
+                                             TextChanged="ChecklistFilterChanged" />
+                                </DockPanel>
+
+                                <!-- Tasks ScrollViewer -->
+                                <ScrollViewer Grid.Row="5" x:Name="TasksScrollViewer" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                    <StackPanel x:Name="TasksStackPanel" Orientation="Vertical"/>
+                                </ScrollViewer>
+                            </Grid>
+                        </GroupBox>
+
+                        <!-- ========================================== -->
+                        <!-- COLUMN 3: Notes & Action Buttons           -->
+                        <!-- ========================================== -->
+                        <GroupBox Grid.Column="2" Header="Notes &amp; Status" Padding="10">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                <StackPanel>
+                                    <TextBox x:Name="TxtNotes" Height="100" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Margin="0,0,0,6" TextChanged="TxtNotes_TextChanged"/>
+                                    <TextBox x:Name="TxtStatusNotes" Height="70" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Margin="0,0,0,10" TextChanged="TxtStatusNotes_Changed"/>
+
+                                    <UniformGrid Columns="2" Margin="0,0,0,6">
+                                        <Button x:Name="BtnCompleteOffboarding"
+                                                Content="Finish Offboarding"
+                                                Height="28"
+                                                FontSize="11"
+                                                Padding="2,0"
+                                                Margin="0,0,3,0"
+                                                Background="#F3E5F5"
+                                                Click="BtnCompleteOffboarding_Click" />
+                                        <Button x:Name="BtnReturnToInProcessing"
+                                                Content="Back to In-Processing"
+                                                Height="28"
+                                                FontSize="10"
+                                                Padding="2,0"
+                                                Margin="3,0,0,0"
+                                                Background="#FFF8E1"
+                                                Click="BtnReturnToInProcessing_Click" />
+                                    </UniformGrid>
+
+                                    <UniformGrid Columns="2" Margin="0,0,0,6">
+                                        <Button x:Name="BtnDuplicateRecord"
+                                                Content="Duplicate Record"
+                                                Height="28"
+                                                FontSize="11"
+                                                Padding="2,0"
+                                                Margin="0,0,3,0"
+                                                Background="#E8F5E9"
+                                                Click="BtnDuplicateRecord_Click" />
+                                        <Button x:Name="BtnStartOutProcessing"
+                                                Content="Start Out-Processing"
+                                                Height="28"
+                                                FontSize="10"
+                                                Padding="2,0"
+                                                Margin="3,0,0,0"
+                                                Background="#E6F2FF"
+                                                Click="BtnStartOutProcessing_Click" />
+                                    </UniformGrid>
+
+                                    <Button x:Name="BtnArchiveRecord" Content="Archive Record" Height="28" Margin="0,0,0,5" Background="#FFF3CD" Click="BtnArchiveRecord_Click"/>
+                                    <Button x:Name="BtnGeneratePdf" Content="Generate Filled PDF" Height="28" Margin="0,0,0,5" Background="#F76565" Click="BtnGeneratePdf_Click"/>
+                                    <Button x:Name="BtnExportCsv" Content="Export CSV" Height="28" Margin="0,0,0,5" Click="BtnExportCsv_Click"/>
+                                    <Button x:Name="BtnUploadDoc" Content="Upload Document" Height="28" Margin="0,0,0,5" Click="BtnUploadDoc_Click"/>
+                                    <Button x:Name="BtnAttachmentsFolder" Content="Attachments Folder" Height="28" Margin="0,0,0,5" Click="BtnAttachmentsFolder_Click"/>
+                                    <Button x:Name="BtnResetSharepointFilePath" Content="Reset Sharepoint File Path" Height="28" Margin="0,0,0,5" Background="#D479C6" Click="BtnResetSharepointFilePath_Click"/>
+                                    <Button x:Name="BtnSendEmail" Content="Send Email" Height="28" Margin="0,0,0,5" Background="#9AE5ED" Click="BtnSendEmail_Click"/>
+                                    <Button x:Name="BtnUsefulLinks" Content="Useful Links" Height="28" Margin="0,0,0,15" Click="BtnUsefulLinks_Click"/>
+                                    <Button x:Name="BtnCopyChecklistSummary" Content="Copy Checklist Summary" Height="28" Margin="0,0,0,10" Background="#E8EAF6" Click="BtnCopyChecklistSummary_Click"/>
+
+                                    <Button x:Name="BtnDeleteRecord" Content="Delete Record" Height="30" Background="#F8D7DA" FontWeight="Bold" Click="BtnDeleteRecord_Click"/>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </GroupBox>
+                    </Grid>
+                </TabItem>
+
+                <!-- Tab 2: Records Grid Manager (Horizontal scroll enabled) -->
+                <TabItem Header="Records">
+                    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                        <Grid Margin="10" MinWidth="1050">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Search Filter Row & KPI Summary -->
+                            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                                <TextBlock Text="Search By:" VerticalAlignment="Center" Margin="0,0,5,0" FontWeight="Bold"/>
+                                <ComboBox x:Name="CmbSearchField" Width="120" Height="26" Margin="0,0,10,0" SelectionChanged="CmbSearchField_SelectionChanged">
+                                    <ComboBoxItem Content="RecordID #"/>
+                                    <ComboBoxItem Content="Last Name"/>
+                                    <ComboBoxItem Content="First Name"/>
+                                    <ComboBoxItem Content="Personnel Type"/>
+                                    <ComboBoxItem Content="Processing Type"/>
+                                    <ComboBoxItem Content="Start Date"/>
+                                    <ComboBoxItem Content="Role"/>
+                                    <ComboBoxItem Content="Supervisor"/>
+                                </ComboBox>
+                                <TextBox x:Name="TxtSearchBox" Width="200" Height="26" Margin="0,0,10,0"
+                                         TextChanged="TxtSearchBox_TextChanged"
+                                         KeyDown="TxtSearchBox_KeyDown"/>
+                                <Button x:Name="BtnActionRequiredFilter" Content="Action Required Only" Width="135" Height="26" Margin="0,0,6,0" Click="BtnActionRequiredFilter_Click"/>
+                                <Button x:Name="BtnCompletedFilter" Content="100% Complete" Height="26" Padding="8,0" Margin="0,0,6,0" Click="BtnCompletedFilter_Click"/>
+                                <Button x:Name="BtnIncompleteFilter" Content="Incomplete" Height="26" Padding="8,0" Margin="0,0,6,0" Click="BtnIncompleteFilter_Click"/>
+                                <Button x:Name="BtnResetFilters" Content="Reset Filters" Height="26" Padding="10,0" Margin="0,0,6,0" Click="BtnResetFilters_Click" />
+                                <Button x:Name="BtnStalledFilter" Content="Stalled (&gt;14d)" Height="26" Padding="10,0" Margin="0,0,6,0" Click="BtnStalledFilter_Click" />
+                                <Button x:Name="BtnExportWatchlist" Content="Export Watchlist" Height="26" Padding="10,0" Margin="0,0,6,0" Click="BtnExportWatchlist_Click" ToolTip="Export stalled (>14d) or expiring contractor records to CSV or clipboard digest" />
+                                <TextBlock x:Name="TxtRecordsKpiSummary" VerticalAlignment="Center" Margin="12,0,0,0" FontWeight="SemiBold" Foreground="#333333"/>
+                            </StackPanel>
+
+                            <DataGrid x:Name="PersonnelDataGrid" SelectionMode="Extended" Grid.Row="1" AutoGenerateColumns="True" CanUserAddRows="False" AutoGeneratingColumn="DataGrid_AutoGeneratingColumn" SelectionChanged="PersonnelDataGrid_SelectionChanged" MouseDoubleClick="GridCell_DoubleClick" PreviewKeyDown="PersonnelDataGrid_PreviewKeyDown"/>
+                            
+                            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,10,0,0">
+                                <Button x:Name="BtnOpenInForm" Content="Open in Form" Width="105" Height="28" Margin="0,0,10,0" Background="#E6F2FF" FontWeight="SemiBold" Click="BtnOpenInForm_Click" ToolTip="Open the selected record in the Form Dashboard tab"/>
+                                <Button x:Name="BtnBatchNotify" Content="Batch Notify" Width="115" Height="28" Margin="0,0,10,0" Background="#D9EDF7" FontWeight="SemiBold" Click="BtnBatchNotify_Click" ToolTip="Review and send reminders for expiring contracts or incomplete checklists"/>
+                                <Button x:Name="BtnBulkUpdate" Content="Bulk Stage / Archive" Width="135" Height="28" Margin="0,0,10,0" Background="#FFF3CD" FontWeight="SemiBold" Click="BtnBulkUpdate_Click" ToolTip="Move multiple selected records to Out-Processing, In-Processing, or Archived"/>
+                                <Button x:Name="BtnBatchGeneratePdf" Content="Batch Generate PDFs" Width="145" Height="28" Margin="0,0,10,0" Background="#E2F0D9" FontWeight="SemiBold" Click="BtnBatchGeneratePdf_Click"/>
+                                <Button x:Name="BtnArchiveSelectedRecords" Content="Archive Selected" Width="130" Height="28" Margin="0,0,10,0" Background="#FFF3CD" FontWeight="SemiBold" Click="BtnArchiveSelectedRecords_Click"/>
+                                <Button x:Name="BtnRefreshRecords" Content="Refresh List" Width="100" Height="28" Click="BtnRefreshRecords_Click"/>
+                            </StackPanel>
+                        </Grid>
+                    </ScrollViewer>
+                </TabItem>
+
+                <!-- Tab 3: Archive View (Horizontal scroll enabled) -->
+                <TabItem Header="Archive">
+                    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                        <Grid Margin="10" MinWidth="950">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Search Filter Row for Archive -->
+                            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                                <TextBlock Text="Search Archive By:" VerticalAlignment="Center" Margin="0,0,5,0" FontWeight="Bold"/>
+                                <ComboBox x:Name="CmbArchiveSearchField" Width="120" Height="26" Margin="0,0,10,0" SelectionChanged="CmbArchiveSearchField_SelectionChanged">
+                                    <ComboBoxItem Content="RecordID #"/>
+                                    <ComboBoxItem Content="Last Name"/>
+                                    <ComboBoxItem Content="First Name"/>
+                                    <ComboBoxItem Content="Personnel Type"/>
+                                    <ComboBoxItem Content="Start Date"/>
+                                    <ComboBoxItem Content="Role"/>
+                                    <ComboBoxItem Content="Supervisor"/>
+                                </ComboBox>
+                                <TextBox x:Name="TxtArchiveSearchBox" Width="200" Height="26" Margin="0,0,10,0"
+                                         TextChanged="TxtArchiveSearchBox_TextChanged"
+                                         KeyDown="TxtArchiveSearchBox_KeyDown"/>
+                            </StackPanel>
+
+                            <DataGrid x:Name="ArchiveDataGrid" Grid.Row="1" AutoGenerateColumns="True" CanUserAddRows="False" SelectionMode="Extended" SelectionUnit="FullRow" AutoGeneratingColumn="DataGrid_AutoGeneratingColumn" SelectionChanged="ArchiveDataGrid_SelectionChanged"/>
+
+                            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,10,0,0">
+                                <Button x:Name="BtnAnonymizeArchivedPii" Content="Anonymize Selected PII" Width="145" Height="28" Margin="0,0,10,0" Background="#F8D7DA" FontWeight="SemiBold" Click="BtnAnonymizeArchivedPii_Click"/>
+                                <Button x:Name="BtnCleanExpiredFiles" Content="Purge Expired PII (&gt;6 Mos)" Width="180" Height="28" Margin="0,0,10,0" Background="#F8D7DA" FontWeight="SemiBold" Click="BtnCleanExpiredFiles_Click"/>
+                                <Button x:Name="BtnUnarchiveRecord" Content="Restore to Active" Width="130" Height="28" Margin="0,0,10,0" Background="#D4EDDA" FontWeight="SemiBold" Click="BtnUnarchiveRecord_Click"/>
+                                <Button x:Name="BtnArchiveBatchNotify" Content="Archive Batch Notify" Height="26" Padding="10,0" Margin="0,0,6,0" Background="#D9EDF7" Click="BtnArchiveBatchNotify_Click" />
+                                <Button x:Name="BtnRefreshArchive" Content="Refresh Archive" Width="120" Height="28" Click="BtnRefreshArchive_Click"/>
+                            </StackPanel>
+                        </Grid>
+                    </ScrollViewer>
+                </TabItem>
+            </TabControl>
+        </Grid>
+    </DockPanel>
+</Window>
