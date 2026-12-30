@@ -1,13 +1,24 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Configuration>
   <Settings>
-    <Setting Key="Powidz SharePoint" Value="https://aecomsvc.sharepoint.us/sites/CM-GPMSUSAFEMIS/LibraryCAFI/Forms/AllItems.aspx?id=%2Fsites%2FCM%2DGPMSUSAFEMIS%2FLibraryCAFI%2F06%20%2D%20Powidz%20%28Poland%20Personnel%20Use%20Only%29&amp;viewid=c60db9b4%2D2657%2D48ef%2Dac1e%2D305e8acee1bf" />
-    <Setting Key="Library PSO (#18 - IT Documents)" Value="https://aecomsvc.sharepoint.us/sites/CM-GPMSUSAFEMIS/LibraryCAFI/Forms/AllItems.aspx?id=%2Fsites%2FCM%2DGPMSUSAFEMIS%2FLibraryCAFI%2F02%20%2D%20Husterhohe%20%28Germany%20Personnel%20Use%20Only%29&amp;viewid=c60db9b4%2D2657%2D48ef%2Dac1e%2D305e8acee1bf" />
+
+
+    <Setting Key="01 - Site Administration" Value="https://aecomsvc.sharepoint.us/:f:/r/sites/CM-GPMSUSAFEMIS/LibraryCAFI/Forms/AllItems.aspx?id=%2Fsites%2FCM%2DGPMSUSAFEMIS%2FLibraryCAFI%2F01%20%2D%20Site%20Administration&amp;p=true&amp;share=cgo0KJEOliOcTZJ7%5FhhikMQ0EgUDx%2DZUEBo4R8wiLs3PIdOJDw" />
+    <Setting Key="02 - Admin Documents" Value="https://aecomsvc.sharepoint.us/:f:/r/sites/CM-GPMSUSAFEMIS/LibraryCAFI/Forms/AllItems.aspx?id=%2Fsites%2FCM%2DGPMSUSAFEMIS%2FLibraryCAFI%2F02%20%2D%20Admin%20Documents&amp;p=true&amp;share=cgohjlosdm52RbfXNaPZ1x2TEgUDgH8a9z5ilQ0jhm2jr%2DqFog" />
+    <Setting Key="02 - Husterhohe (Germany Personnel Use Only)" Value="https://aecomsvc.sharepoint.us/:f:/r/sites/CM-GPMSUSAFEMIS/LibraryCAFI/Forms/AllItems.aspx?id=%2Fsites%2FCM%2DGPMSUSAFEMIS%2FLibraryCAFI%2F02%20%2D%20Husterhohe%20%28Germany%20Personnel%20Use%20Only%29&amp;p=true&amp;share=cgqqICjEwPqWQLaHjDski4mZEgUDh%2DQLlOlcZpthKtyvec4ZHQ" />
+    <Setting Key="04 - Camp Turzii (Romania Personnel Only)" Value="https://aecomsvc.sharepoint.us/sites/CM-GPMSUSAFEMIS/LibraryCAFI/Forms/AllItems.aspx?d=w38e55fb99a054a68a487265e5b16c0ed&amp;csf=1&amp;web=1&amp;e=F76285&amp;CID=fb050c19%2D7993%2D4d36%2Db35f%2Dc4315ec00966&amp;FolderCTID=0x01200032A34E35AEF59C46968DA4CF158A4866&amp;id=%2Fsites%2FCM%2DGPMSUSAFEMIS%2FLibraryCAFI%2F04%20%2D%20Camp%20Turzii%20%28Romania%20Personnel%20Use%20Only%29" />
+    <Setting Key="05 - Fairford (UK Personnel Use Only)" Value="https://aecomsvc.sharepoint.us/sites/CM-GPMSUSAFEMIS/LibraryCAFI/Forms/AllItems.aspx?d=wef24df96731e494cad53f666ab3aadba&amp;csf=1&amp;web=1&amp;e=oORekT&amp;CID=5ee4b45f%2D3f93%2D4043%2D8318%2D5559a9535e7c&amp;FolderCTID=0x01200032A34E35AEF59C46968DA4CF158A4866&amp;id=%2Fsites%2FCM%2DGPMSUSAFEMIS%2FLibraryCAFI%2F05%20%2D%20Fairford%20Sections%20Folder%20%28Fairford%20Personnel%20Use%20Only%29" />
+    <Setting Key="06 - Powidz (Poland Personnel Use Only)" Value="https://aecomsvc.sharepoint.us/sites/CM-GPMSUSAFEMIS/LibraryCAFI/Forms/AllItems.aspx?id=%2Fsites%2FCM%2DGPMSUSAFEMIS%2FLibraryCAFI%2F06%20%2D%20Powidz%20%28Poland%20Personnel%20Use%20Only%29&amp;viewid=c60db9b4%2D2657%2D48ef%2Dac1e%2D305e8acee1bf" />
+    <Setting Key="10 - Technical Order" Value="https://aecomsvc.sharepoint.us/:f:/r/sites/CM-GPMSUSAFEMIS/LibraryCAFI/Forms/AllItems.aspx?id=%2Fsites%2FCM%2DGPMSUSAFEMIS%2FLibraryCAFI%2F10%20%2D%20Technical%20Order%20Distribution%20Office&amp;p=true&amp;share=cgpjY3JNHME4Ta7qsrqtAH2UEgUDozeUqrgfdALZ5KLOOLEWXg" />
+    <Setting Key="Emergency Contact Roster" Value="https://aecomsvc.sharepoint.us/:f:/r/sites/CM-GPMSUSAFEMIS/LibraryCAFI/Forms/AllItems.aspx?id=%2Fsites%2FCM%2DGPMSUSAFEMIS%2FLibraryCAFI%2F10%20%2D%20Technical%20Order%20Distribution%20Office&amp;p=true&amp;share=cgpjY3JNHME4Ta7qsrqtAH2UEgUDozeUqrgfdALZ5KLOOLEWXg" />
+    <Setting Key="Emergency Recall Roster" Value="https://aecomsvc.sharepoint.us/:x:/s/CM-GPMSUSAFEMIS/cQpN5_6xnF3VQL7wf8_tqWGrEgUDgFQpLGam4PE5Tlp1Xx2mMQ" />
+    <Setting Key="GPMS Office Nameplate Template" Value="https://aecomsvc.sharepoint.us/:w:/s/CM-GPMSUSAFEMIS/cQrcRQD3m3e1S4p_yVsdX_RLEgUDbD-RBH0eTkvR40LW4ZE-mA" />
+    <Setting Key="USAFE GPMS Peronnel Telephone Directory" Value="https://aecomsvc.sharepoint.us/:x:/s/CM-GPMSUSAFEMIS/cQoXpTOswH5BRIm5kNZ_cqOVEgUDCFQYpvJPHoQtDjzrXSPSYA" />
     
-    <Setting Key="Camp Turzii (Romania Personnel)" Value="https://aecomsvc.sharepoint.us/sites/CM-GPMSUSAFEMIS/LibraryCAFI/Forms/AllItems.aspx?d=w38e55fb99a054a68a487265e5b16c0ed&amp;csf=1&amp;web=1&amp;e=F76285&amp;CID=fb050c19%2D7993%2D4d36%2Db35f%2Dc4315ec00966&amp;FolderCTID=0x01200032A34E35AEF59C46968DA4CF158A4866&amp;id=%2Fsites%2FCM%2DGPMSUSAFEMIS%2FLibraryCAFI%2F04%20%2D%20Camp%20Turzii%20%28Romania%20Personnel%20Use%20Only%29" />
     
-    <Setting Key="Fairford Sections Folder" Value="https://aecomsvc.sharepoint.us/sites/CM-GPMSUSAFEMIS/LibraryCAFI/Forms/AllItems.aspx?d=wef24df96731e494cad53f666ab3aadba&amp;csf=1&amp;web=1&amp;e=oORekT&amp;CID=5ee4b45f%2D3f93%2D4043%2D8318%2D5559a9535e7c&amp;FolderCTID=0x01200032A34E35AEF59C46968DA4CF158A4866&amp;id=%2Fsites%2FCM%2DGPMSUSAFEMIS%2FLibraryCAFI%2F05%20%2D%20Fairford%20Sections%20Folder%20%28Fairford%20Personnel%20Use%20Only%29" />
-    <Setting Key="SharePoint Personnel Uploads" Value="https://aecomsvc.sharepoint.us/sites/CM-GPMSUSAFEMIS/LibraryCAFI/Forms/AllItems.aspx?id=%2Fsites%2FCM%2DGPMSUSAFEMIS%2FLibraryCAFI%2F06%20%2D%20Powidz%20%28Poland%20Personnel%20Use%20Only%29%2F02%2E%20Admin%2FPowidz%20Personnel%20Docs&amp;viewid=c60db9b4%2D2657%2D48ef%2Dac1e%2D305e8acee1bf" />
+    
+    
+    
     <Setting Key="HR Processing Portal" Value="https://aecomsvc.sharepoint.us/sites/CM-GPMSUSAFEMIS/LibraryCAFI/Forms/AllItems.aspx?id=%2Fsites%2FCM%2DGPMSUSAFEMIS%2FLibraryCAFI%2F06%20%2D%20Powidz%20%28Poland%20Personnel%20Use%20Only%29%2F02%2E%20Admin&amp;viewid=c60db9b4%2D2657%2D48ef%2Dac1e%2D305e8acee1bf" />
     <Setting Key="IT Helpdesk Ticket System" Value="https://amentum.servicenowservices.com/amtm" />
   </Settings>
